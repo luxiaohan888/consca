@@ -115,6 +115,39 @@ function orbit(dx, dy) {
   camera.pitch = Math.max(-1.5, Math.min(1.5, camera.pitch + dy * .006));
   redraw();
 }
+// The compact site stores log depth and RGB565 on two sampling grids.
+// Reconstruct camera coordinates before uploading to the same WebGL renderer.
+async function decodeGrid(response, asset, view) {
+  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+  const data = new Uint16Array(await new Response(stream).arrayBuffer());
+  const width = asset.grid;
+  const size = width * width * 9 / 16 * 1.25;
+  if (data.length !== 2 * size || asset.count > size) throw Error("Incomplete grid");
+  const buffer = new ArrayBuffer(asset.count * 16);
+  const xyz = new Float32Array(buffer);
+  const rgb = new Uint8Array(buffer);
+  let cell = 0, index = 0;
+  for (const extent of [1, 2]) {
+    const w = width / extent, h = w * 9 / 16;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++, cell++) {
+        if (!data[cell]) continue;
+        const depth = 2 ** ((data[cell] - 32768) / 4096);
+        const scale = extent * view.halfWidth;
+        xyz[index] = (view.center[0] + ((2*x+1)/w-1) * scale) * depth;
+        xyz[index+1] = (view.center[1] + ((2*y+1)/h-1) * scale / view.aspect) * depth;
+        xyz[index+2] = depth;
+        const color = data[size + cell], at = 4*index + 12;
+        rgb[at] = Math.round((color >> 11) * 255 / 31);
+        rgb[at+1] = Math.round(((color >> 5) & 63) * 255 / 63);
+        rgb[at+2] = Math.round((color & 31) * 255 / 31);
+        index += 4;
+      }
+    }
+  }
+  if (index !== xyz.length) throw Error("Unexpected point count");
+  return buffer;
+}
 async function showClouds() {
   const controller = new AbortController();
   request = controller;
@@ -123,9 +156,9 @@ async function showClouds() {
     if (!renderers) renderers = canvases.map(createRenderer);
     await Promise.all([scene.ours, method].map(async (asset, i) => {
       if (loaded[i] === asset.stem) return;
-      const res = await fetch(folder + asset.stem + ".bin", { signal: controller.signal });
+      const res = await fetch(folder + asset.stem + (asset.grid ? ".grid" : ".bin"), { signal: controller.signal });
       if (!res.ok) throw Error("Could not load point cloud");
-      const bytes = await res.arrayBuffer();
+      const bytes = await (asset.grid ? decodeGrid(res, asset, scene) : res.arrayBuffer());
       if (controller.signal.aborted) return;
       if (bytes.byteLength !== asset.count * 16) throw Error("Incomplete point cloud");
       loaded[i] = null;
@@ -330,7 +363,7 @@ for (const canvas of canvases) {
 }
 
 try {
-  const res = await fetch(folder + "scenes.json");
+  const res = await fetch(folder + "scenes.json?v=2");
   if (!res.ok) throw Error("Could not load comparison scenes");
   const scenes = await res.json();
   for (const entry of scenes) {

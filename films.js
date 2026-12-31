@@ -98,7 +98,7 @@
     closePlayer();
     active = (index + scenes.length) % scenes.length;
     const scene = scenes[active];
-    expand.href = mediaRoot + scene.path + "/reconstruction_split_1080p.mp4";
+    expand.href = mediaRoot + scene.path + "/split.mp4";
     if (restoreFocus) deck.focus({ preventScroll: true });
     updateCards();
     capDataset.textContent = scene.dataset;
