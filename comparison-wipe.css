@@ -1,0 +1,90 @@
+.wipe-frame {
+  --wipe-position: 50%;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #20251f;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.wipe-side, .wipe-side img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wipe-side { pointer-events: none; }
+.wipe-side img { object-fit: contain; }
+.wipe-theirs { clip-path: inset(0 0 0 var(--wipe-position)); }
+.wipe-ours { clip-path: inset(0 calc(100% - var(--wipe-position)) 0 0); }
+.wipe-label {
+  position: absolute;
+  top: 12px;
+  max-width: calc(50% - 14px);
+  padding: 5px 10px;
+  border: 1px solid #ffffff45;
+  border-radius: 5px;
+  background: #151c20de;
+  color: #fff;
+  font: 600 14px/1.3 var(--sans, system-ui);
+}
+.wipe-ours .wipe-label { left: 12px; }
+.wipe-theirs .wipe-label { right: 12px; }
+.wipe-label small { font-size: 13px; font-weight: 400; }
+.wipe-range {
+  position: absolute;
+  width: 100%;
+  height: 44px;
+  inset: calc(50% - 22px) 0 auto;
+  margin: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.wipe-divider {
+  position: absolute;
+  inset: 0 auto 0 var(--wipe-position);
+  width: 2px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 0 1px #18201966;
+  pointer-events: none;
+}
+.wipe-grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 2px 10px #0c160e55;
+}
+.wipe-grip::before, .wipe-grip::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 0 0 2px 2px;
+}
+.wipe-grip::before { left: 11px; transform: rotate(45deg); }
+.wipe-grip::after { right: 11px; transform: rotate(225deg); }
+.wipe-range:focus-visible + .wipe-divider .wipe-grip { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wipe-frame[data-ready="false"] :is(.wipe-side, .wipe-divider) { visibility: hidden; }
+.wipe-message {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  padding: 8px 16px;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+}
+@media (max-width: 690px) {
+  .wipe-label { top: 7px; padding: 4px 7px; }
+  .wipe-ours .wipe-label { left: 7px; }
+  .wipe-theirs .wipe-label { right: 7px; }
+}

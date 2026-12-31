@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf8">
+  <meta name="description" content="ConsCa estimates a consistent scale for long-horizon monocular 3D reconstruction. Watch the reconstructions, compare point clouds and read the paper.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>ConsCa · Long-Horizon Monocular 3D Reconstruction</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="films.css">
+  <link rel="stylesheet" href="comparison-wipe.css">
+  <script src="page.js" defer></script>
+  <script src="films.js" defer></script>
+  <script src="compare.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="layers" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m3 13 13-8 13 8-13 8z"/><path d="m3 18 13 8 13-8M3 23l13 8 13-8" transform="translate(0 -2)"/></g></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h9l5 5v12H5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></g></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-3 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="m12 2.7 8.4 4.7v9.2L12 21.3l-8.4-4.7V7.4zM3.6 7.4l8.4 4.7 8.4-4.7M12 12.1v9.2"/></g></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></g></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m8.5 5.5 10 6.5-10 6.5z"/></symbol>
+    <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="#overview" aria-label="ConsCa home"><svg><use href="#layers"/></svg>ConsCa</a>
+    <nav aria-label="Project sections"><a href="#overview">Overview</a><a href="#films">Reconstruction</a><a href="#comparisons">Comparisons</a><a href="#method">Method</a></nav>
+    <span class="private" hidden><svg aria-hidden="true"><use href="#lock"/></svg>Local preview</span>
+  </div></header>
+  <main id="main">
+    <section id="overview" class="hero">
+      <div class="wrap hero-inner">
+        <h1 aria-label="ConsCa">Cons<i>Ca</i></h1>
+        <p class="subtitle">Context-Aware Scale Estimation for <br><span class="keep">Long-Horizon</span> Monocular 3D Reconstruction</p>
+        <div class="actions">
+          <a id="paper" class="button dark" role="link" aria-disabled="true" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#file"/></svg>Read paper <small>Coming soon</small></a>
+          <button type="button" class="button code-pending" disabled><svg aria-hidden="true"><use href="#code"/></svg>Code <small>Coming soon</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="films" class="wrap section films" aria-labelledby="films-heading">
+      <div class="section-head">
+        <h2 id="films-heading">Reconstruction</h2>
+        <a class="film-expand textlink" href="assets/media/reconstruction/kitti-08/reconstruction_split_1080p.mp4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#enlarge"/></svg>Open full-size</a>
+      </div>
+      <div id="film-gallery" role="region" aria-roledescription="carousel" aria-label="Reconstruction scenes" hidden>
+        <div class="film-deck" tabindex="0" aria-label="Film stack. Use the left and right arrow keys to change scene."></div>
+        <div class="film-toolbar">
+          <div class="film-caption" aria-live="polite" aria-atomic="true">
+            <h3><span class="film-dataset"></span> <span class="film-title"></span></h3>
+            <p class="film-frames"></p>
+          </div>
+          <div class="film-navigation" role="group" aria-label="Choose a scene">
+            <button type="button" class="round-control previous" data-step="-1" aria-label="Previous scene"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+            <div class="film-index"></div>
+            <button type="button" class="round-control" data-step="1" aria-label="Next scene"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <noscript><video class="film-fallback" controls playsinline preload="none" poster="assets/media/reconstruction/kitti-08/split.jpg" src="assets/media/reconstruction/kitti-08/reconstruction_split_1080p.mp4" aria-label="KITTI 08 global reconstruction and local trajectory"></video></noscript>
+    </section>
+    <section id="comparisons" class="compare-section" aria-labelledby="comparisons-heading"><div class="wrap section">
+      <div class="section-head">
+        <h2 id="comparisons-heading">Point cloud comparisons</h2>
+        <button type="button" id="expand-overview" class="textlink" disabled><svg aria-hidden="true"><use href="#enlarge"/></svg><span>Enlarge comparison</span></button>
+      </div>
+      <div id="compare-scenes" role="group" aria-label="Comparison scene"></div>
+      <div class="compare-workbench">
+        <aside class="method-picker" aria-labelledby="methods-heading">
+          <div class="method-heading"><h3 id="methods-heading">Compare with</h3>
+            <div class="method-paging" role="group" aria-label="Browse methods">
+              <button type="button" class="round-control previous" id="method-prev" aria-label="Previous method" disabled><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+              <button type="button" class="round-control" id="method-next" aria-label="Next method" disabled><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+            </div>
+          </div>
+          <div id="compare-methods" role="group" aria-labelledby="methods-heading"></div>
+        </aside>
+        <div class="compare-stage">
+          <div class="overview-pair" role="group" aria-label="Full point clouds">
+            <figure><figcaption>ConsCa <small>(ours)</small></figcaption><img id="overview-ours" loading="lazy" width="1440" height="810" alt=""></figure>
+            <figure><figcaption><span id="overview-method"></span><small id="overview-scale" hidden></small></figcaption><img id="overview-baseline" loading="lazy" width="1440" height="810" alt=""></figure>
+          </div>
+          <div class="detail-row">
+            <div id="compare-wipe" hidden></div>
+            <div class="compare-panels" hidden>
+              <figure><div class="compare-frame"><img id="compare-ours" loading="lazy" alt=""><canvas hidden tabindex="0" aria-label="ConsCa point cloud. Drag or use arrow keys to rotate both views."></canvas></div><figcaption>ConsCa <small>(ours)</small></figcaption></figure>
+              <figure><div class="compare-frame"><img id="compare-baseline" loading="lazy" draggable="false" alt=""><canvas hidden tabindex="0" aria-label="Comparison point cloud. Drag or use arrow keys to rotate both views."></canvas></div><figcaption id="compare-method"></figcaption></figure>
+            </div>
+          </div>
+          <div class="comparison-tools">
+            <div id="compare-modes" role="group" aria-label="Comparison layout">
+              <button type="button" data-mode="wipe" aria-pressed="true" disabled>Slider</button>
+              <button type="button" data-mode="side" aria-pressed="false" disabled>Side by side</button>
+              <button type="button" id="compare-3d" data-mode="3d" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#cube"/></svg>Linked 3D</button>
+            </div>
+            <div id="compare-controls" class="linked-controls" hidden><button type="button" data-camera="out" aria-label="Zoom both views out">−</button><button type="button" data-camera="in" aria-label="Zoom both views in">+</button><button type="button" data-camera="reset">Reset view</button></div>
+          </div>
+          <p id="compare-status" class="compare-status" role="status"></p>
+        </div>
+        <dialog id="overview-dialog" aria-labelledby="overview-dialog-title">
+          <div class="overview-heading"><h3 id="overview-dialog-title">Full point clouds</h3><form method="dialog"><button class="button outline" autofocus>Close</button></form></div>
+          <div id="overview-wipe"></div>
+          <p id="overview-note" hidden></p>
+        </dialog>
+      </div>
+      <noscript>Enable JavaScript to load the comparisons.</noscript>
+    </div></section>
+    <section id="method" class="wrap section">
+      <div class="research-intro"><h2>Method</h2>
+        <div class="prose"><p>When a single camera travels a long distance, small changes in estimated scale can bend the entire reconstruction. ConsCa maintains a common scale reference as the camera moves from one local window to the next.</p>
+        <p>It combines depth ratios from shared frames with sparse metric-depth estimates. The resulting scale constrains camera translation during local bundle adjustment. The optimized poses and aligned depths then form a dense point cloud.</p></div></div>
+      <figure class="method-fig"><a href="assets/figures/method.png" target="_blank" rel="noopener" aria-label="Open full-size method diagram"><img src="assets/figures/method.png" width="2007" height="716" loading="lazy" alt="ConsCa pipeline from monocular input through window-scale estimation, pose and depth optimization, and dense reconstruction."></a><figcaption>From overlapping image windows to a dense, scale-consistent reconstruction.</figcaption></figure>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="#overview"><svg aria-hidden="true"><use href="#layers"/></svg>ConsCa</a><a href="#overview">Back to top</a></div></footer>
+</body></html>

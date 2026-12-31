@@ -1,0 +1,312 @@
+[
+  {
+    "id": "facade",
+    "label": "ETH3D \u00b7 Facade",
+    "subject": "Stone entrance",
+    "method": "LingBot-Map",
+    "caption": "Follow the curve of the stone arch, then compare the outlines of the columns on either side of the door.",
+    "center": [
+      0.0,
+      0.005620904307020221
+    ],
+    "halfWidth": 0.40470511010545596,
+    "aspect": 1.777777777777778,
+    "counts": [
+      1161013,
+      1125813
+    ],
+    "ours": {
+      "id": "ours_v145b",
+      "label": "ConsCa",
+      "stem": "facade-ours",
+      "count": 1161013
+    },
+    "preferredMethod": "lingbot-map",
+    "methods": [
+      {
+        "id": "lingbot-map",
+        "label": "LingBot-Map",
+        "stem": "facade-baseline",
+        "count": 1125813
+      },
+      {
+        "id": "horizonstream",
+        "label": "HorizonStream",
+        "stem": "facade-horizonstream",
+        "count": 1156089,
+        "variant": "HorizonStream (no loop)"
+      },
+      {
+        "id": "abot_recon",
+        "label": "ABot-Recon",
+        "stem": "facade-abot_recon",
+        "count": 1150524,
+        "variant": "ABot-Recon (no-loop aux.)",
+        "overviewZoom": 2.1
+      },
+      {
+        "id": "metrictrail",
+        "label": "MetricTrail",
+        "stem": "facade-metrictrail",
+        "count": 1078211,
+        "overviewZoom": 2.1
+      }
+    ],
+    "overviewNote": "Sky-colored points are omitted from the baseline overviews."
+  },
+  {
+    "id": "whiteroom",
+    "label": "NRGBD \u00b7 White room",
+    "subject": "Armchair and coffee table",
+    "method": "MetricTrail",
+    "caption": "Look for overlapping outlines along the green cushion, the chair back and the front edge of the coffee table.",
+    "center": [
+      0.14052260767550553,
+      0.08431356460530333
+    ],
+    "halfWidth": 0.40470511010545596,
+    "aspect": 1.777777777777778,
+    "counts": [
+      1573367,
+      1251469
+    ],
+    "ours": {
+      "id": "ours_v145b",
+      "label": "ConsCa",
+      "stem": "whiteroom-ours",
+      "count": 1573367
+    },
+    "preferredMethod": "metrictrail",
+    "methods": [
+      {
+        "id": "lingbot-map",
+        "label": "LingBot-Map",
+        "stem": "whiteroom-lingbot-map",
+        "count": 1651336
+      },
+      {
+        "id": "horizonstream",
+        "label": "HorizonStream",
+        "stem": "whiteroom-horizonstream",
+        "count": 1594962,
+        "variant": "HorizonStream (no loop)"
+      },
+      {
+        "id": "abot_recon",
+        "label": "ABot-Recon",
+        "stem": "whiteroom-abot_recon",
+        "count": 1656650,
+        "variant": "ABot-Recon (no-loop aux.)"
+      },
+      {
+        "id": "metrictrail",
+        "label": "MetricTrail",
+        "stem": "whiteroom-baseline",
+        "count": 1251469
+      }
+    ]
+  },
+  {
+    "id": "street",
+    "label": "KITTI \u00b7 07",
+    "subject": "Residential intersection",
+    "method": "LingBot-Map",
+    "caption": "Trace the pitched roof against the sky and the opening of the side street at the intersection.",
+    "center": [
+      0.0,
+      -0.09274492106583365
+    ],
+    "halfWidth": 0.4496723445616177,
+    "aspect": 1.777777777777778,
+    "counts": [
+      565484,
+      566272
+    ],
+    "ours": {
+      "id": "ours_v145b",
+      "label": "ConsCa",
+      "stem": "street-ours",
+      "count": 565484
+    },
+    "preferredMethod": "lingbot-map",
+    "methods": [
+      {
+        "id": "lingbot-map",
+        "label": "LingBot-Map",
+        "stem": "street-baseline",
+        "count": 566272
+      },
+      {
+        "id": "horizonstream",
+        "label": "HorizonStream",
+        "stem": "street-horizonstream",
+        "count": 528679
+      },
+      {
+        "id": "abot_recon",
+        "label": "ABot-Recon",
+        "stem": "street-abot_recon",
+        "count": 531405
+      },
+      {
+        "id": "metrictrail",
+        "label": "MetricTrail",
+        "stem": "street-metrictrail",
+        "count": 513563
+      }
+    ]
+  },
+  {
+    "id": "pincio",
+    "label": "VBR \u00b7 Pincio",
+    "subject": "Roadside outline",
+    "method": "LingBot-Map",
+    "caption": "Trace the long horizontal edge across the scene and compare the vertical structures visible behind it.",
+    "center": [
+      -0.07026130383775277,
+      -0.12647034690795497
+    ],
+    "halfWidth": 0.4496723445616177,
+    "aspect": 1.777777777777778,
+    "counts": [
+      376152,
+      438202
+    ],
+    "ours": {
+      "id": "ours_v145b",
+      "label": "ConsCa",
+      "stem": "pincio-ours",
+      "count": 376152
+    },
+    "preferredMethod": "lingbot-map",
+    "methods": [
+      {
+        "id": "lingbot-map",
+        "label": "LingBot-Map",
+        "stem": "pincio-baseline",
+        "count": 438202
+      },
+      {
+        "id": "horizonstream",
+        "label": "HorizonStream",
+        "stem": "pincio-horizonstream",
+        "count": 388330
+      },
+      {
+        "id": "abot_recon",
+        "label": "ABot-Recon",
+        "stem": "pincio-abot_recon",
+        "count": 376602
+      },
+      {
+        "id": "metrictrail",
+        "label": "MetricTrail",
+        "stem": "pincio-metrictrail",
+        "count": 384821
+      }
+    ]
+  },
+  {
+    "id": "stairs",
+    "label": "7Scenes \u00b7 Stairs",
+    "subject": "Stair edges",
+    "method": "LingBot-Map",
+    "caption": "Trace the bright front edges of consecutive steps and the diagonal line that crosses them.",
+    "center": [
+      -0.016862712921060664,
+      0.03372542584212133
+    ],
+    "halfWidth": 0.4496723445616177,
+    "aspect": 1.777777777777778,
+    "counts": [
+      463798,
+      682519
+    ],
+    "ours": {
+      "id": "ours_v145b",
+      "label": "ConsCa",
+      "stem": "stairs-ours",
+      "count": 463798
+    },
+    "preferredMethod": "lingbot-map",
+    "methods": [
+      {
+        "id": "lingbot-map",
+        "label": "LingBot-Map",
+        "stem": "stairs-baseline",
+        "count": 682519
+      },
+      {
+        "id": "horizonstream",
+        "label": "HorizonStream",
+        "stem": "stairs-horizonstream",
+        "count": 508851,
+        "variant": "HorizonStream (no loop)"
+      },
+      {
+        "id": "abot_recon",
+        "label": "ABot-Recon",
+        "stem": "stairs-abot_recon",
+        "count": 537029,
+        "variant": "ABot-Recon (no-loop aux.)"
+      },
+      {
+        "id": "metrictrail",
+        "label": "MetricTrail",
+        "stem": "stairs-metrictrail",
+        "count": 749463
+      }
+    ],
+    "overviewNote": "The insets show the full extent, including distant points."
+  },
+  {
+    "id": "kimera-hathor",
+    "label": "Kimera-Multi \u00b7 Hathor",
+    "subject": "Building frontage and roadway",
+    "method": "LingBot-Map",
+    "caption": "Follow the row of openings along the building and the parallel edge of the road.",
+    "center": [
+      -0.010177660442220599,
+      -0.14618821362462314
+    ],
+    "halfWidth": 0.7401934867069526,
+    "aspect": 1.7777777777777777,
+    "counts": [
+      869419,
+      754397
+    ],
+    "ours": {
+      "id": "ours_v145b",
+      "label": "ConsCa",
+      "stem": "kimera-hathor-ours",
+      "count": 869419
+    },
+    "preferredMethod": "lingbot-map",
+    "methods": [
+      {
+        "id": "lingbot-map",
+        "label": "LingBot-Map",
+        "stem": "kimera-hathor-lingbot-map",
+        "count": 754397
+      },
+      {
+        "id": "horizonstream",
+        "label": "HorizonStream",
+        "stem": "kimera-hathor-horizonstream",
+        "count": 702361
+      },
+      {
+        "id": "abot_recon",
+        "label": "ABot-Recon",
+        "stem": "kimera-hathor-abot_recon",
+        "count": 721715
+      },
+      {
+        "id": "metrictrail",
+        "label": "MetricTrail",
+        "stem": "kimera-hathor-metrictrail",
+        "count": 782343
+      }
+    ]
+  }
+]
